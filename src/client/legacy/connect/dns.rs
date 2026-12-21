@@ -71,7 +71,7 @@ pub struct GaiFuture {
     #[cfg(all(target_os = "wasi", target_env = "p3"))]
     inner: Pin<
         Box<
-            dyn Future<Output = Result<SocketAddrs, io::Error>>,
+            dyn Future<Output = Result<SocketAddrs, io::Error>> + Send,
         >,
     >,
 }
