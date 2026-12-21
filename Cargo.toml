@@ -65,6 +65,9 @@ system-configuration = { version = "0.8", optional = true }
 [target.'cfg(windows)'.dependencies]
 windows-registry = { version = ">=0.3, <0.102", optional = true }
 
+[target.'cfg(all(target_os = "wasi", target_env = "p3"))'.dependencies]
+wasip3 = "0.11"
+
 [features]
 default = []
 
